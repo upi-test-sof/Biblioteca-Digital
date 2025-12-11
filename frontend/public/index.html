@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Biblioteca Digital - Sistema Avanzado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Partículas de fondo -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo-container">
+          <div class="logo">📚</div>
+          <div class="logo-badge">DIGITAL</div>
+        </div>
+        <div class="header-text">
+          <h1>Biblioteca Digital</h1>
+          <p>Sistema Avanzado de Gestión y Préstamos</p>
+        </div>
+        <div class="header-stats">
+          <div class="stat-item">
+            <span class="stat-number" id="totalLibros">0</span>
+            <span class="stat-label">Libros</span>
+          </div>
+          <div class="stat-item stat-item-prestamos">
+            <span class="stat-number" id="totalPrestamos">0</span>
+            <span class="stat-label">Préstamos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Sección Catálogo -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-title">
+            <span class="section-icon">📖</span>
+            <h2>Catálogo Completo</h2>
+          </div>
+          <button id="btnCargar" class="btn btn-primary">
+            <span>🔄</span> Actualizar Catálogo
+          </button>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" class="search-input" placeholder="🔍 Buscar por título o autor..." id="searchInput">
+        </div>
+
+        <div id="listaLibros" class="books-grid">
+          <!-- Los libros se cargarán aquí dinámicamente -->
+        </div>
+      </section>
+
+      <!-- Sección Préstamo -->
+      <section class="section">
+        <div class="form-card">
+          <div class="form-header">
+            <h2>✍️ Registrar Nuevo Préstamo</h2>
+            <p>Completa los datos para realizar un préstamo</p>
+          </div>
+
+          <form id="formPrestamo">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>ID del Libro</label>
+                <div class="input-wrapper">
+                  <span class="form-icon">📕</span>
+                  <input type="number" id="libroId" required placeholder="Ej: 1">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Nombre del Usuario</label>
+                <div class="input-wrapper">
+                  <span class="form-icon">👤</span>
+                  <input type="text" id="usuario" required placeholder="Ej: María García">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-submit">
+                <span>✅</span> Registrar Préstamo
+              </button>
+            </div>
+          </form>
+
+          <div id="resultado" class="resultado" style="display: none;"></div>
+        </div>
+      </section>
+
+      <!-- Sección Protegida -->
+      <section class="section protected-section">
+        <div class="protected-content">
+          <div class="protected-icon">🔐</div>
+          <div class="protected-text">
+            <h2>Área de Administración</h2>
+            <p>Acceso restringido solo para personal autorizado con credenciales válidas</p>
+            <button id="btnProtegida" class="btn btn-dark">
+              <span>🔓</span> Acceder con API Key
+            </button>
+            <div id="protResult" class="resultado" style="display: none;"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">📚</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Acerca de</a>
+          <a href="#" class="footer-link">Contacto</a>
+          <a href="#" class="footer-link">API Docs</a>
+          <a href="#" class="footer-link">Ayuda</a>
+        </div>
+        <div class="footer-social">
+          <a href="#" class="social-icon">📘</a>
+          <a href="#" class="social-icon">🐦</a>
+          <a href="#" class="social-icon">📷</a>
+        </div>
+      </div>
+      <p style="margin-top: 2rem; color: #64748b;">© 2025 Biblioteca Digital | Desarrollado con 💙 y ☕</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
