@@ -1,0 +1,52 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: db_libreria
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./bd-libreria:/var/lib/postgresql/data
+    networks:
+      - internal_net
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: api_libreria
+    environment:
+      API_PORT: ${API_PORT}
+      API_KEY: ${API_KEY}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - db
+    ports:
+      - "${API_PORT}:3000"
+    networks:
+      - internal_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend_libreria
+    environment: {}
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+    networks:
+      - internal_net
+
+networks:
+  internal_net:
